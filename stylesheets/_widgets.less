@@ -1,92 +1,48 @@
 /*
- * Cards, Tabs and Widgets
+ * FEATURE — widget / report-card styling (Modern signatures).
+ *
+ * Title rule: report-card titles (h2.card-title) get the legacy Whitespace
+ * underline. Dashboard widgets use Matomo 5.13's shared report-header layout;
+ * style that container as one compact row instead of adding a second layer of
+ * padding to its title. The border uses a theme var so it follows light/dark.
  */
-.card,
-.tabs,
-.widget {
-  background-color: @theme-color-header-background;
-}
-
-.card,
-.widget {
-  border: 1px solid @darkmode-color-border !important;
-  box-shadow: none;
-  border-radius: @darkmode-border-radius;
-}
-
-.widget {
-  .card {
-    border: 0 !important;
-  }
-
-  .widgetTop {
-    border-top-left-radius: 3px;
-    border-top-right-radius: 3px;
-  }
-
-  &:hover,
-  &:focus {
-    transition: all 150ms linear;
-    box-shadow: 0 2px 13px 0 rgba(65, 69, 73, 0.053),
-      0 1px 4px 0px rgba(65, 69, 73, 0.15);
-  }
-}
-
-.card .card-content h2.card-title,
-.widget h3.widgetName {
+.card .card-content h2.card-title {
   font-size: 18px;
+  font-weight: 500;
   padding-bottom: 8px !important;
-  border-bottom: 1px solid @darkmode-color-border;
+  border-bottom: 1px solid var(--theme-color-border);
+}
+
+/* Matomo 5.13's reportHeader already owns the title and control spacing. */
+.widget .reportHeader {
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid var(--theme-color-border);
+  border-radius: 4px 4px 0 0;
+}
+
+/* Same size and weight as the report-card titles above (core: 20px normal). */
+.widget .reportHeader .reportHeader__title {
+  font-size: 18px;
+  line-height: 22px;
   font-weight: 500;
 }
 
-.card .card-content h2.card-title {
-  margin-top: -8px;
-}
+/*
+ * Hover lift for dashboard widgets (legacy): a soft raised shadow on hover.
+ * Reset in dark mode via core's .inDarkMode() — the light-grey shadow colour
+ * would read as a glow on dark surfaces (same reasoning as _cards.less).
+ */
+.widget {
+  transition: box-shadow 150ms linear;
 
-.widget h3.widgetName {
-  margin-left: 20px;
-  margin-right: 20px;
-  padding-left: 0 !important;
-  padding-bottom: 15px !important;
-  padding-top: 18px !important;
-}
+  &:hover,
+  &:focus-within {
+    box-shadow: 0 2px 13px 0 rgba(65, 69, 73, 0.053), 0 1px 4px 0 rgba(65, 69, 73, 0.15);
 
-.ui-widget-content {
-  background: @theme-color-header-background;
-  color: @theme-color-header-text;
-}
-
-.ui-state-default {
-  color: @theme-color-header-text !important;
-}
-
-.promoWidget {
-  background-color: transparent;
-}
-
-body.modern-theme-auto.body--dark,
-body.modern-theme-dark {
-  .jqplot-seriespicker {
-    filter: invert();
+    .inDarkMode({
+      box-shadow: none;
+    });
   }
-  
-  .jqplot-seriespicker-popover {
-    filter: invert();
-    border-color: var(--theme-color-menu-contrast-background) !important;
-    background-color: var(--theme-color-menu-contrast-background) !important;
-    color: var(--color-widget-title-text) !important;
-  }
-  
-  .realTimeMap_overlay {
-      text-shadow: none;
-  }
-
-  #widgetDevicesDetectiongetType .theWidgetContent .card .card-content table.dataTable img {
-    filter: invert();
-  }
-}
-
-.ui-dialog {
-  max-width: 100%;
 }

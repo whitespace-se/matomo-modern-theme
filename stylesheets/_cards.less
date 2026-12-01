@@ -1,0 +1,29 @@
+/*
+ * FEATURE — soft card shadow (Modern look).
+ *
+ * WHY (not native): native Matomo cards are flat (box-shadow: none) with a 1px
+ * border for separation. The Modern look instead uses a soft ambient shadow
+ * and no border. Only box-shadow/border change — radius/background stay native.
+ *
+ * Light mode: shadow on, border off (the shadow does the separating). The
+ * shadow colour (rgb(65,69,73)) is lighter than Matomo's dark surfaces and has
+ * no theme var, so the literal is kept here.
+ *
+ * Dark mode: the shadow would read as a glow, so we drop it and restore the
+ * native border for separation. --theme-color-background-lowContrast is exactly
+ * the colour native uses for the card border (#d9d9d9 light / #192d33 dark).
+ *
+ * `!important` matches core's own high-specificity card border rule. Applies to
+ * report cards and dashboard widgets alike.
+ */
+.card,
+.widget {
+  border: none !important;
+  border-radius: 4px !important; // Modern radius (native hardcodes 8px; no theme var exists)
+  box-shadow: 0 0 30px 0 rgba(65, 69, 73, 0.053);
+
+  .inDarkMode({
+    box-shadow: none;
+    border: 1px solid var(--theme-color-background-lowContrast) !important;
+  });
+}

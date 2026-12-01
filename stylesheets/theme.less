@@ -1,111 +1,23 @@
 /*
-@theme-color-background-tinyContrast:  #f2f2f2;
-@theme-color-background-lowContrast:   #cccccc;
-@theme-color-background-contrast:      #5F5A60;
-@theme-color-background-highContrast:  #202020;
-@theme-color-base-series:              #ee3024;
+ * Modern theme — a thin layer over Matomo 5.11+'s design, on the same baseline
+ * as Whitespace's ModernEssential theme.
+ *
+ * Matomo natively provides the white header, flat bordered widgets, bordered
+ * date/segment controls, a per-user dark mode (with the default logo
+ * auto-inverted in dark) and a keyboard focus ring. Modern does not re-implement
+ * any of that.
+ *
+ * Modern's identity lives in PHP (Modern.php#configureThemeVariables): a blue
+ * brand instead of Matomo green, a blue-grey page background and a system font
+ * stack. The partials below are the design details Matomo does not provide;
+ * each partial's header says WHAT it does and WHY it isn't native, so it stays
+ * easy to prune as Matomo absorbs more.
+ */
 
-@graph-colors-data-series1: #d4291f;
-@graph-colors-data-series2: #1f78b4;
-@graph-colors-data-series3: #ff7f00;
-@graph-colors-data-series4: #33a02c;
-@graph-colors-data-series5: #6a3d9a;
-@graph-colors-data-series6: #b15928;
-@graph-colors-data-series7: #fdbf6f;
-@graph-colors-data-series8: #cab2d6;
-*/
-
-:root {
-  --theme-color-brand: rgb(12, 81, 175);
-  --theme-color-brand-contrast: rgb(255, 255, 255);
-  --theme-color-text: rgb(33, 33, 33);
-  --theme-color-text-light: rgb(68, 68, 68);
-  --theme-color-text-lighter: rgb(102, 102, 102);
-  --theme-color-text-contrast: rgb(55, 71, 79);
-  --theme-color-link: rgb(25, 118, 210);
-  --theme-color-base-series: rgb(238, 48, 36);
-  --theme-color-headline-alternative: rgb(55, 55, 55);
-  --theme-color-header-background: rgb(255, 255, 255);
-  --theme-color-header-text: rgb(255, 255, 255);
-  --theme-color-menu-contrast-text: var(--theme-color-text);
-  --theme-color-menu-contrast-text-selected: rgb(33, 33, 33);
-  --theme-color-menu-contrast-text-active: rgb(25, 118, 210);
-  --theme-color-menu-contrast-background: rgb(245, 247, 249);
-  --theme-color-widget-exported-background-base: transparent;
-  --theme-color-widget-title-text: var(--theme-color-text);
-  --theme-color-widget-title-background: var(--theme-color-header-background);
-  --theme-color-background-base: rgb(245, 247, 249);
-  --theme-color-background-tiny-contrast: var(--theme-color-background-base);
-  --theme-color-background-low-contrast: var(--theme-color-background-base);
-  --theme-color-background-contrast: rgb(255, 255, 255);
-  --theme-color-background-high-contrast: rgb(32, 32, 32);
-  --theme-color-border: rgb(204, 204, 204);
-  --theme-color-code: rgb(243, 243, 243);
-  --theme-color-code-background: rgb(22, 22, 22);
-  --theme-color-widget-background: rgb(255, 255, 255);
-  --theme-color-header-text: rgb(44, 53, 62);
-  // Config
-  --darkmode-border-radius: 4px;
-  --darkmode-border-radius-nav: 2em;
-  // Custom - colors
-  --darkmode-color-danger: rgb(215, 58, 74);
-  --darkmode-color-info: rgb(0, 117, 202);
-  --darkmode-color-success: rgb(34, 134, 58);
-  --darkmode-color-warning: rgb(242, 125, 4);
-  --darkmode-color-danger-border: rgb(172, 46, 59);
-  --darkmode-color-info-border: rgb(0, 94, 162);
-  --darkmode-color-success-border: rgb(27, 107, 46);
-  --darkmode-color-warning-border: rgb(194, 100, 3);
-  // Custom - various
-  --darkmode-color-always-black: rgb(0, 0, 0);
-  --darkmode-color-always-white: rgb(255, 255, 255);
-  --darkmode-color-border: rgb(238, 228, 232);
-  --darkmode-color-codeblock: rgb(255, 255, 255);
-  --darkmode-color-codeblock-background: rgb(13, 17, 23);
-  --darkmode-color-header-background: rgb(255, 255, 255);
-  --darkmode-color-header-active-link: rgb(255, 255, 255);
-  --darkmode-color-hover: rgb(238, 238, 238);
-}
-
-@darkmode-color-always-black: var(--darkmode-color-always-black);
-@darkmode-color-always-white: var(--darkmode-color-always-white);
-@darkmode-color-border: var(--darkmode-color-border);
-@darkmode-color-codeblock: var(--darkmode-color-codeblock);
-@darkmode-color-codeblock-background: var(
-  --darkmode-color-codeblock-background
-);
-@darkmode-color-header-background: var(--darkmode-color-header-background);
-@darkmode-color-header-active-link: var(--darkmode-color-header-active-link);
-@darkmode-color-hover: var(--darkmode-color-hover);
-@darkmode-border-radius: var(--darkmode-border-radius);
-@darkmode-border-radius-nav: var(--darkmode-border-radius-nav);
-
-// Notifications
-@darkmode-color-info: var(--darkmode-color-info);
-@darkmode-color-danger: var(--darkmode-color-danger);
-@darkmode-color-success: var(--darkmode-color-success);
-@darkmode-color-warning: var(--darkmode-color-warning);
-@darkmode-color-info-border: var(--darkmode-color-info-border);
-@darkmode-color-danger-border: var(--darkmode-color-danger-border);
-@darkmode-color-success-border: var(--darkmode-color-success-border);
-@darkmode-color-warning-border: var(--darkmode-color-warning-border);
-
-
-
-@import "_general.less";
-
-@import "_collection.less";
-@import "_forms.less";
-@import "_header.less";
-@import "_help.less";
-@import "_misc.less";
-@import "_notifications.less";
-@import "_secondnav.less";
-@import "_sidenav.less";
-@import "_segment.less";
-@import "_top-controls.less";
-@import "_visitor-profile.less";
-@import "_visualisations.less";
-@import "_widgets.less";
-
-@import "_override.less";
+@import "_general.less"; // inset focus ring on the focused element itself
+@import "_header.less"; // top bar: logo | All websites, Analytics | "Menu" dropdown (see _topBar.twig)
+@import "_login.less"; // Matomo 5.14 login layout back on a card
+@import "_secondnav.less"; // flat left menu (no active-item chip), level admin pages
+@import "_tables.less"; // tinted, uppercase data-table headers
+@import "_cards.less"; // soft card shadow (light mode; native flat in dark)
+@import "_widgets.less"; // report title rule + dashboard widget hover lift

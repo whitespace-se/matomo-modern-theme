@@ -2,13 +2,25 @@
 
 ## Description
 
-Modern gives the Matomo interface a minimalist design with an updated colour scheme.
+Modern is a refined, minimal layer over modern Matomo, built on the same baseline as the
+[ModernEssential](https://github.com/whitespace-se/matomo-modernv2-theme) theme Whitespace uses
+in its own Matomo product. Matomo 5.11+ already provides the white header, flat widgets, bordered
+controls and per-user dark mode; Modern adds the details that make the interface calmer:
 
-Modern makes it easier than ever to stay on brand. The white header means that you can simply upload your organisation’s logo – without clashing with the original Matomo header colour.
+- A calm **blue** brand colour (`rgb(12, 81, 175)`) in place of Matomo's green, everywhere an
+  accent appears: links, the active menu item, buttons, focus rings, the tinted surfaces.
+- A calmer **top bar**: the logo on the left, **All websites** and **Analytics** in the middle,
+  and everything else (Tag Manager, Administration, Help, Sign out, other plugins) under a
+  keyboard-friendly **Menu** dropdown on the right.
+- A **blue-grey page** behind white cards with a **soft shadow** instead of a border.
+- **Ruled report titles**, **tinted uppercase table headers**, and a **flat left menu** without
+  the chip behind the active item.
+- The **login** on a card, centred under the logo, on the same page background.
+- An inset **keyboard focus ring** in Modern blue on the focused element itself.
+- A **system font stack** (`-apple-system`, Segoe UI, Roboto, …) for native-feeling typography.
 
-Now also with optional dark mode and the option to change the background of the page header.
-
-The design is focused on usability and accessibility. Colours are selected to maintain a good contrast ratio. The navigation design is updated to improve focus on the main content. Support for keyboard navigation is enhanced, compared to the default Matomo interface.
+It also provides a global default for Matomo's native per-user dark mode, and an option to change
+the background of the page header.
 
 Modern is maintained by usability and accessibility specialists at the [Whitespace agency](https://whitespace.se).
 
@@ -16,9 +28,18 @@ Modern is maintained by usability and accessibility specialists at the [Whitespa
 
 ![Dark mode](https://github.com/whitespace-se/matomo-modern-theme/blob/main/screenshots/2_dark_mode.png?raw=true)
 
-We added dark mode as an option from version 1.1.0.
+From version 5.1.0 Modern uses **Matomo's native per-user dark-mode toggle** (requires Matomo 5.11+;
+verified on Matomo 5.14.1).
+Each user picks their own appearance under **Personal Settings → General Settings → Theme**
+(_Light_, _Dark_ or _Automatic_, where _Automatic_ follows the operating system preference). Modern
+keeps its blue brand identity in both light and dark; all other dark-mode surfaces, borders and the
+auto-inverted logo are provided by Matomo natively.
 
-You can select the **Dark** or **Light** appearance as a default option, or make it change **automatically** with sunset (Light ⇢ Dark) and sunrise (Dark ⇢ Light).
+### Default appearance for new users
+
+The **Default appearance** setting (Administration → System → General Settings) controls the
+appearance only for users who have **not yet chosen** their own Theme preference. As soon as a user
+sets their own Theme, that choice always wins. The default value is _Automatic_.
 
 ## Custom header background colour
 
@@ -26,7 +47,8 @@ You can select the **Dark** or **Light** appearance as a default option, or make
 
 We added this configuraton as an option from version 1.1.0.
 
-Fill in a colour code. HEX, rgb, rgba, hsl and hsla colours are allowed.
+Fill in a colour code. HEX, rgb, rgba, hsl and hsla colours are allowed. The bar's text,
+active underline and logo switch to white on a dark colour and to dark on a light one.
 
 This can be particularly useful for dev/staging environments where you want to clearly signal that it's not the production environment.
 
@@ -42,15 +64,18 @@ Configuration can be overriden in `config.ini.php`
 
 ```php
 [Modern]
-modernDarkMode = 0
+modernDefaultThemeMode = "auto"
 modernHeaderBackgroundColor = "#ff5100"
 ```
 
-### Options for dark mode
+### Default appearance
 
-- `modernDarkMode = 0` - Make it change _automatically_ with sunset (Light ⇢ Dark) and sunrise (Dark ⇢ Light)
-- `modernDarkMode = 1` - Only **Dark** mode
-- `modernDarkMode = 2` - Only **Light** mode
+`modernDefaultThemeMode` sets the appearance only for users who have not chosen their own Theme
+preference (their own choice always wins):
+
+- `modernDefaultThemeMode = "auto"` - Follow the operating system's light/dark preference (default)
+- `modernDefaultThemeMode = "light"` - Default to **Light**
+- `modernDefaultThemeMode = "dark"` - Default to **Dark**
 
 ### Header background color
 

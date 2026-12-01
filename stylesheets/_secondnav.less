@@ -1,23 +1,65 @@
 /*
- * Second nav
+ * Left menu (#secondNavBar) active item — reporting AND admin menus.
+ *
+ * Native marks the active item with a grey chip (background) plus brand text via
+ * menu-contrast-text-active (green light / white dark). We drop the chip for a
+ * flatter menu and colour the active item with the brand link colour instead —
+ * blue (light) / blue-on-dark (dark) — which stays clearly distinct from the
+ * (darkened) grey labels in BOTH modes, unlike native's white-in-dark.
+ *
+ * !important: native sets these on several higher-specificity selectors across
+ * the reporting and admin menus (categories, subcategories, .item.active); one
+ * broad !important rule covers them all without enumerating every variant.
  */
-#root #secondNavBar {
+#root #secondNavBar .navbar li.active > .item,
+#root #secondNavBar .navbar li.active > .menuDropdown,
+#root #secondNavBar .navbar .item.active {
   background-color: transparent !important;
+  color: var(--theme-color-link) !important;
+}
 
-  .collapsible {
-    box-shadow: none !important;
+/*
+ * The desktop sidebar itself: native paints it as a solid contrast surface
+ * (var(--theme-color-menu-contrast-background) — white in light). Make it flat
+ * so the menu blends into the page background in both modes, matching the rest
+ * of the theme. Selector + media query mirror core's (layout.less) so we win on
+ * source order; padding/width/etc. are left to native.
+ */
+@media only screen and (min-width: 993px) {
+  #root .layoutWithSidebar--hasSidebar #secondNavBar {
+    background-color: transparent;
   }
+}
 
-  .collapsible-header {
-    background-color: transparent !important;
-  }
+/*
+ * Native colours menu labels and category icons with --theme-color-text-lighter
+ * (#646464 light / #999 dark), which reads as faded on the flat page background.
+ * Use the primary text var for stronger legibility. Active and hover items keep
+ * their own, more specific colours (brand blue / contrast), so only the resting
+ * state changes. Selectors mirror core's (layout.less) so we win on source order.
+ */
+#root #secondNavBar .navbar > li .item,
+#root #secondNavBar .collapsible-header i {
+  color: var(--theme-color-text);
+}
 
-  .navbar > li > ul {
-    li.active > .menuDropdown,
-    li.active > .item {
-      background-color: @darkmode-color-header-background;
-      border-top-right-radius: @darkmode-border-radius;
-      border-bottom-right-radius: @darkmode-border-radius;
-    }
-  }
+/* Admin-menu category rows (.collapsible-header) get a solid white contrast
+   background from native; flatten them so the menu blends into the page like the
+   reporting menu (colour/cursor stay native). */
+#root #secondNavBar .collapsible-header {
+  background-color: transparent;
+}
+
+/* Admin pages: the native top-controls row holds only the Zen-mode toggle
+   there (no period selector), yet kept its full height and pushed the content
+   below the sidebar's search field (Matomo 5.14). */
+.layoutWithSidebarContent:has(#content.admin) > .top_controls {
+  display: none;
+}
+/* …and the content starts level with the sidebar's search field instead.
+   Matomo 5.14.3 does this natively for pages that turn top controls off
+   (.layoutWithSidebarContent--noTopControls, e.g. Marketplace), so skip those
+   to avoid doubling the gap. */
+.layoutWithSidebarContent:not(.layoutWithSidebarContent--noTopControls):has(#content.admin) #content.admin {
+  padding-top: 24px;
 }

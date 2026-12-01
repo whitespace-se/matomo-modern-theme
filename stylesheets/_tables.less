@@ -1,0 +1,36 @@
+/*
+ * Data-table headers (shared with ModernEssential).
+ *
+ * WHY (not native): Modern separates a report's header row from its data with
+ * a subtle tinted background and uppercase labels. Native Matomo leaves table
+ * headers plain.
+ *
+ * Light mode uses a faint blue-grey tint. Dark mode would show it as a wrong
+ * light band, so we flip to a native dark surface var
+ * (--theme-color-background-tinyContrast) via core's .inDarkMode() mixin.
+ *
+ * `!important` is needed because core paints the `th` background at a higher
+ * specificity than a plain `table.dataTable th`; it wins the colour only.
+ */
+table.dataTable th,
+table.subDataTable th,
+.theWidgetContent .card .card-content table.dataTable th {
+  background: rgb(241, 244, 248) !important;
+  text-transform: uppercase;
+
+  .inDarkMode({
+    background: var(--theme-color-background-tinyContrast) !important;
+  });
+}
+
+// Full reports need the tightest spacing because narrow metric columns wrap.
+table.dataTable thead tr th {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+// Widgets have fewer columns and match the 8px rhythm of their body rows.
+.widget table.dataTable thead tr th {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}

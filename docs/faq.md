@@ -11,7 +11,7 @@ The Modern Theme is available in the official Matomo market place.
 
 **How do I activate dark mode?**
 
-You can select the **Dark** or **Light** appearance as a default option, or make it change **automatically** with sunset (Light ⇢ Dark) and sunrise (Dark ⇢ Light).
+Each user picks **Light**, **Dark** or **Automatic** (follows the operating system) under Personal settings → Theme; that is Matomo's own setting. The theme's **Default appearance** option (Administration → System → General settings) applies to users who have not chosen yet, and to the login page.
 
 **How do I set custom header background colour?**
 

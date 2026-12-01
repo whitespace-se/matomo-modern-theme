@@ -1,0 +1,48 @@
+/*
+ * Login page, Matomo 5.14's "refreshed" layout.
+ *
+ * Core 5.14 strips the card chrome from the sign-in form and lays it flush with
+ * the logo on a white page, under a "Welcome back to Matomo" line. The theme
+ * puts it back the way the login looked up to 5.13: the grey page, the form on
+ * a white card with the theme's soft shadow and padding, the logo centred above
+ * it, no tagline. The What's New column core adds beside it
+ * stays native.
+ */
+#loginPage.app-loginLayout {
+  background-color: @theme-color-background-base;
+}
+
+#loginPage.app-loginLayout .loginLayout {
+  .loginLayout__primary {
+    padding-top: 48px;
+  }
+
+  .loginLayout__logo {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .loginLayout__content.loginSection {
+    margin-top: 0;
+  }
+
+  /* The card chrome core removed, in the theme's own measure. */
+  .card {
+    background-color: @theme-color-background-contrast;
+    border-radius: 8px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  }
+
+  .card-content {
+    padding: 24px;
+  }
+
+  /* "Welcome back to Matomo, your privacy-first analytics platform." */
+  .loginForm__intro {
+    display: none;
+  }
+
+  .loginLayout__footerLinks {
+    text-align: center;
+  }
+}

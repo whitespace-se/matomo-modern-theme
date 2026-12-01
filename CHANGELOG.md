@@ -1,5 +1,13 @@
 # Changelog
 
+## v5.1.0
+
+- Rebuilt for Matomo 5.11+ on top of Matomo's own design (requires Matomo 5.11 or later)
+- New top bar with a "Menu" dropdown, usable by keyboard
+- Dark mode now uses Matomo's own per-user setting; the theme's "Dark mode" setting is replaced by "Default appearance" (starts on Automatic, so set it again if you had chosen Dark or Light)
+- Header background color setting now also adapts the header text and logo
+- Removed the bundled logo and icon font
+
 ## v5.0.9
 
 - Fix dark mode image and SVG filters to respect the Matomo dark mode setting rather than only the OS preference

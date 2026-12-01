@@ -1,0 +1,91 @@
+{#
+  Modern top bar (overrides @CoreHome/_topBar.twig). Shared design with
+  Whitespace's ModernEssential theme.
+
+  WHY (not native): Matomo renders one flat <ul class="right"> of every top-menu
+  item. Modern shows the two links people use all day in the middle of the bar,
+  "All websites" and "Analytics", and collapses everything else (Tag Manager,
+  Administration, Help, Sign out, other plugins' items) under a "Menu" dropdown.
+  Items are grouped by their menu label, so a plugin's item keeps its own name
+  and nothing is hidden. Everything else about the bar is left to Matomo.
+
+  The dropdown is operated by javascripts/topbar.js (click + keyboard,
+  aria-expanded). Styling lives in stylesheets/_header.less.
+#}
+{{ postEvent("Template.beforeTopBar", userLogin, topMenu) }}
+
+{% set mainLabels = ['General_MultiSitesSummary', 'Dashboard_TopMenuTitle'] %}
+
+{% macro menuItem(label, menu) %}
+    {% if menu._html is defined %}
+        {{ menu._html|raw }}
+    {% else %}
+    <a {% if menu._tooltip is defined %}title="{{ menu._tooltip }}"{% endif %}
+       {% if menu._attribute is defined %}{{ menu._attribute|raw }}{% endif %}
+       {% if menu._onclick is defined %}onClick="{{ menu._onclick }}"{% endif %}
+       {% if menu._url.module is defined %}
+          id="topmenu-{{ menu._url.module|lower }}"
+          href="index.php{{ menu._url|urlRewriteWithParameters }}"
+       {% else %}
+          href="{{ menu._url }}" rel="noreferrer noopener"
+       {% endif %}
+       target="_self">
+        {{ label|translate }}
+    </a>
+    {% endif %}
+{% endmacro %}
+
+{% macro isActiveItem(menu, currentModule, currentAction) %}
+    {% if (menu and menu._url and menu._url.module is defined and menu._url.module == currentModule and (menu._url.action is empty or menu._url.action == currentAction)) %}active{% endif %}
+{% endmacro %}
+
+{% if topMenuModule is not defined %}
+    {% set topMenuModule = currentModule %}
+    {% set topMenuAction = currentAction %}
+{% endif %}
+
+{# Main menu: the links kept in the bar, centred #}
+<ul class="modern-main-menu hide-on-med-and-down" role="menu">
+    {% for label,menu in topMenu %}
+        {% if label in mainLabels %}
+            <li role="menuitem" class="{{ _self.isActiveItem(menu, topMenuModule, topMenuAction) }}">
+                {{ _self.menuItem(label, menu) }}
+            </li>
+        {% endif %}
+    {% endfor %}
+</ul>
+
+{# "Menu" dropdown: every other item. Operated by topbar.js (click/keyboard). #}
+<ul class="modern-secondary-menu hide-on-med-and-down" role="menu">
+    <li class="modern-dropdown">
+        <button type="button" class="modern-dropdown-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="modern-dropdown-menu">
+            {{ 'Modern_Menu'|translate }}
+            <span class="icon icon-chevron-down" aria-hidden="true"></span>
+        </button>
+        <ul id="modern-dropdown-menu" class="modern-dropdown-menu" role="menu">
+            {% for label,menu in topMenu %}
+                {% if label not in mainLabels %}
+                    <li role="menuitem" class="{{ _self.isActiveItem(menu, topMenuModule, topMenuAction) }}">
+                        {{ _self.menuItem(label, menu) }}
+                    </li>
+                {% endif %}
+            {% endfor %}
+        </ul>
+    </li>
+</ul>
+
+{# Mobile menu: the same links, flat (native sidenav) #}
+<ul class="sidenav hide-on-large-only" id="mobile-top-menu" role="menu">
+    {% for label,menu in topMenu %}
+        <li role="menuitem" class="{{ _self.isActiveItem(menu, topMenuModule, topMenuAction) }}">
+            {{ _self.menuItem(label, menu) }}
+        </li>
+    {% endfor %}
+</ul>
+
+<a href="javascript:;" data-target="mobile-left-menu" class="activateLeftMenu hide-on-large-only button-collapse sidenav-trigger" style="display:none;">
+    <span class="icon-menu-hamburger"></span>
+</a>
+<a href="javascript:;" data-target="mobile-top-menu" class="activateTopMenu hide-on-large-only button-collapse sidenav-trigger">
+    <span class="icon-more-verti"></span>
+</a>

@@ -1,18 +1,18 @@
+# Colors
 
-// @media (prefers-color-scheme: dark) {
-//     @color-black:       #000;filter: invert(100%) hue-rotate(180deg);
-//     @color-silver:      #999;
-//     @color-silver-l14:  lighten(@color-black, 14%);
-//     @color-silver-l20:  lighten(@color-black, 20%);
-//     @color-silver-l30:  lighten(@color-black, 30%);
-//     @color-silver-l40:  lighten(@color-black, 40%);
-//     @color-silver-l50:  lighten(@color-black, 50%);
-//     @color-silver-l60:  lighten(@color-black, 60%);
-//     @color-silver-l70:  lighten(@color-black, 70%);
-//     @color-silver-l80:  lighten(@color-black, 80%);
-//     @color-silver-l85:  lighten(@color-black, 85%);
-//     @color-silver-l90:  lighten(@color-black, 90%);
-//     @color-silver-l95:  lighten(@color-black, 95%);
-//     @color-silver-l98:  lighten(@color-black, 98%);
-//     @color-silver-dark: #333;
-// }
+As of v5.1.0 Modern is a thin layer over Matomo's native design. Its colours are
+set in PHP (`Modern.php#configureThemeVariables`) on top of Matomo's `ThemeStyles`
+variables; the stylesheets only use the resulting `--theme-color-*` variables,
+plus the tints listed last.
+
+| What | Light | Dark |
+|---|---|---|
+| Brand, link, focus ring, active menu item, brand text | `rgb(12, 81, 175)` | `rgb(88, 166, 255)` (brand fill stays `rgb(12, 81, 175)`) |
+| Page background behind the cards | `rgb(245, 247, 249)` | Matomo's `#151819` |
+| Brand-tinted surfaces (Matomo 5.14) | `rgb(244, 247, 253)`, `rgb(230, 238, 251)` | `rgb(21, 30, 48)`, `rgb(24, 36, 58)` |
+| Brand-tinted border (Matomo 5.14) | `rgb(181, 203, 238)` | `rgb(47, 73, 118)` |
+
+Everything else (text, surfaces, borders, the auto-inverted logo) is Matomo's own
+in both modes. Two literals live in the stylesheets because Matomo has no variable
+for them: the table header tint `rgb(241, 244, 248)` (`_tables.less`, light only)
+and the card shadow `rgba(65, 69, 73, 0.053)` (`_cards.less`, `_widgets.less`).
