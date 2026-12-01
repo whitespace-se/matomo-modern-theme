@@ -1,10 +1,10 @@
 {
   "name": "Modern",
   "description": "Modern gives the Matomo user interface a minimalist, Nordic look and feel.",
-  "version": "5.1.0",
+  "version": "6.0.0",
   "theme": true,
   "require": {
-    "matomo": ">=5.11.0,<6.0.0-b1"
+    "matomo": ">=6.0.0-b1,<7.0.0-b1"
   },
   "stylesheet": "stylesheets/theme.less",
   "homepage": "https://whitespace.se/matomo/",

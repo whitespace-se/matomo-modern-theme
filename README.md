@@ -4,7 +4,7 @@
 
 Modern is a refined, minimal layer over modern Matomo, built on the same baseline as the
 [ModernEssential](https://github.com/whitespace-se/matomo-modernv2-theme) theme Whitespace uses
-in its own Matomo product. Matomo 5.11+ already provides the white header, flat widgets, bordered
+in its own Matomo product. Matomo already provides the white header, flat widgets, bordered
 controls and per-user dark mode; Modern adds the details that make the interface calmer:
 
 - A calm **blue** brand colour (`rgb(12, 81, 175)`) in place of Matomo's green, everywhere an
@@ -28,8 +28,8 @@ Modern is maintained by usability and accessibility specialists at the [Whitespa
 
 ![Dark mode](https://github.com/whitespace-se/matomo-modern-theme/blob/main/screenshots/2_dark_mode.png?raw=true)
 
-From version 5.1.0 Modern uses **Matomo's native per-user dark-mode toggle** (requires Matomo 5.11+;
-verified on Matomo 5.14.1).
+Modern uses **Matomo's native per-user dark-mode toggle**. Modern 6.x is for Matomo 6;
+for Matomo 5.11+ use Modern 5.1.x.
 Each user picks their own appearance under **Personal Settings → General Settings → Theme**
 (_Light_, _Dark_ or _Automatic_, where _Automatic_ follows the operating system preference). Modern
 keeps its blue brand identity in both light and dark; all other dark-mode surfaces, borders and the

@@ -1,5 +1,12 @@
 # Changelog
 
+## v6.0.0
+
+- Compatibility with Matomo 6 (requires Matomo 6 and PHP 8.1)
+- Mobile top menu shows icons next to the labels, as in Matomo 6
+- Report and widget titles adapted to Matomo 6's new report header
+- Thanks to @sebastiennoirie for the Matomo 6 groundwork (#42)
+
 ## v5.1.0
 
 - Rebuilt for Matomo 5.11+ on top of Matomo's own design (requires Matomo 5.11 or later)

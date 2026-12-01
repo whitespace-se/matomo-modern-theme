@@ -16,7 +16,9 @@
 
 {% set mainLabels = ['General_MultiSitesSummary', 'Dashboard_TopMenuTitle'] %}
 
-{% macro menuItem(label, menu) %}
+{# withLabel: the mobile drawer row, an icon beside the label as in Matomo 6's
+   own drawer. The icon span is always emitted so every label lines up. #}
+{% macro menuItem(label, menu, withLabel) %}
     {% if menu._html is defined %}
         {{ menu._html|raw }}
     {% else %}
@@ -30,7 +32,12 @@
           href="{{ menu._url }}" rel="noreferrer noopener"
        {% endif %}
        target="_self">
+        {% if withLabel %}
+        <span class="navbar-icon{% if menu._icon is defined and menu._icon and menu._icon starts with 'icon-' %} {{ menu._icon|striptags }}{% endif %}" aria-hidden="true"></span>
+        <span class="navbar-label">{{ label|translate }}</span>
+        {% else %}
         {{ label|translate }}
+        {% endif %}
     </a>
     {% endif %}
 {% endmacro %}
@@ -78,7 +85,7 @@
 <ul class="sidenav hide-on-large-only" id="mobile-top-menu" role="menu">
     {% for label,menu in topMenu %}
         <li role="menuitem" class="{{ _self.isActiveItem(menu, topMenuModule, topMenuAction) }}">
-            {{ _self.menuItem(label, menu) }}
+            {{ _self.menuItem(label, menu, true) }}
         </li>
     {% endfor %}
 </ul>

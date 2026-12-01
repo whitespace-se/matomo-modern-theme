@@ -2,9 +2,10 @@
  * FEATURE — widget / report-card styling (Modern signatures).
  *
  * Title rule: report-card titles (h2.card-title) get the legacy Whitespace
- * underline. Dashboard widgets use Matomo 5.13's shared report-header layout;
- * style that container as one compact row instead of adding a second layer of
- * padding to its title. The border uses a theme var so it follows light/dark.
+ * underline. Dashboard widgets use Matomo's shared report header; only its
+ * padding and a bottom rule change here, the layout (a column of header row,
+ * help and search) stays Matomo's. The border uses a theme var so it follows
+ * light/dark.
  */
 .card .card-content h2.card-title {
   font-size: 18px;
@@ -13,10 +14,21 @@
   border-bottom: 1px solid var(--theme-color-border);
 }
 
-/* Matomo 5.13's reportHeader already owns the title and control spacing. */
+/* Matomo 6 renders a full-page report's title with the report header instead
+   of h2.card-title; give it the same rule, size and weight. */
+.card .card-content .reportHeader--flush {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--theme-color-border);
+
+  .reportHeader__title {
+    font-size: 18px;
+    font-weight: 500;
+  }
+}
+
+/* Matomo 6's reportHeader is a column; aligning it would shrink the title row
+   to its content (centred titles, and hover controls covering the title). */
 .widget .reportHeader {
-  align-items: center;
-  gap: 12px;
   padding: 14px 16px 12px;
   border-bottom: 1px solid var(--theme-color-border);
   border-radius: 4px 4px 0 0;

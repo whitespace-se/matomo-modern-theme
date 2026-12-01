@@ -16,7 +16,7 @@ use Piwik\Plugin\ThemeStyles;
 use Piwik\Settings\Storage\UserScopedSettingsAccessManager;
 
 /**
- * Modern is a thin layer over Matomo 5.11+'s design, on the same baseline as
+ * Modern is a thin layer over Matomo 6's design, on the same baseline as
  * Whitespace's ModernEssential theme. Matomo natively provides the white
  * header, flat bordered widgets, bordered controls and a per-user dark mode
  * (with the default logo auto-inverted in dark). Modern re-derives its own
@@ -61,37 +61,28 @@ class Modern extends Plugin
         // grey. Dark mode keeps Matomo's native surface.
         $vars->colorBackgroundBase = ['rgb(245, 247, 249)', '#151819'];
 
-        // Every Matomo 5.14 variable seeded with a brand-family accent (green,
-        // periwinkle, teal, Matomo's blues) gets Modern blue instead. Semantic
-        // colours (success, warning, danger) keep their meaning and are not touched.
+        // Every Matomo variable seeded with a brand-family accent (Matomo 6's
+        // teal, Matomo's blues) gets Modern blue instead. Semantic colours
+        // (success, warning, danger, positive, negative) keep their meaning.
         $vars->colorBrand = [$blue, $blue]; // a fill behind white text -> stays saturated in dark too
         $vars->colorLink = [$blue, $blueOnDark];
         $vars->colorFocusRing = [$blue, $blueOnDark];
         $vars->colorFocusRingAlternative = [$blue, $blueOnDark]; // top-menu hover label + focus outline
+        // Deprecated in Matomo 6 (no replacement yet) but still the app-wide
+        // hover/focus/active accent; revisit for Matomo 7.
         $vars->colorMenuContrastTextActive = [$blue, 'rgb(255, 255, 255)'];
         // The top bar's links take the header text colour, which Matomo derives
         // from its lighter text; Modern's bar reads in the primary text colour.
         $vars->colorHeaderText = $vars->colorText;
 
-        // Matomo 5.14 added brand-tinted surfaces, border and text (Marketplace
-        // cards, category tabs, selected controls), teal by default: the same
-        // tints of Modern blue here. Light: faint blue washes with the brand
-        // itself readable on them. Dark: the readable brand on deep blue-grey
-        // surfaces. colorNewBrand is the 5.x teal accent, gone in Matomo 6.
-        // Guarded so that Matomo versions without a property do not get it
-        // created dynamically.
-        $tinted = [
-            'colorNewBrand'                    => [$blue, $blueOnDark],
-            'colorBackgroundBrandTinyContrast' => ['rgb(244, 247, 253)', 'rgb(21, 30, 48)'],
-            'colorBackgroundBrandLowContrast'  => ['rgb(230, 238, 251)', 'rgb(24, 36, 58)'],
-            'colorBorderBrand'                 => ['rgb(181, 203, 238)', 'rgb(47, 73, 118)'],
-            'colorTextBrand'                   => [$blue, $blueOnDark],
-        ];
-        foreach ($tinted as $name => $value) {
-            if (property_exists($vars, $name)) {
-                $vars->$name = $value;
-            }
-        }
+        // Matomo's brand-tinted surfaces, border and text (Marketplace cards,
+        // category tabs, selected controls), teal by default: the same tints of
+        // Modern blue here. Light: faint blue washes with the brand itself
+        // readable on them. Dark: the readable brand on deep blue-grey surfaces.
+        $vars->colorBackgroundBrandTinyContrast = ['rgb(244, 247, 253)', 'rgb(21, 30, 48)'];
+        $vars->colorBackgroundBrandLowContrast = ['rgb(230, 238, 251)', 'rgb(24, 36, 58)'];
+        $vars->colorBorderBrand = ['rgb(181, 203, 238)', 'rgb(47, 73, 118)'];
+        $vars->colorTextBrand = [$blue, $blueOnDark];
     }
 
     /**
